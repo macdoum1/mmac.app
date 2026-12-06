@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Two-Top: 2 player games for one iPhone or iPad</title>
+    <meta
+      name="description"
+      content="Two-player trivia, word, board and reflex games on one iPhone or iPad. Split screen, face to face or side by side. Offline, no ads, no accounts."
+    />
+    <meta name="apple-itunes-app" content="app-id=6835223548" />
+    <link rel="canonical" href="https://mmac.app/twotop/" />
+    <link rel="apple-touch-icon" href="/images/apps/two-top-icon.jpg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Two-Top: Games for Two" />
+    <meta property="og:description" content="Trivia, word and board games for two people on one phone. Offline, no ads." />
+    <meta property="og:url" content="https://mmac.app/twotop/" />
+    <meta property="og:image" content="https://mmac.app/images/twotop/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Two-Top: Games for Two",
+        "operatingSystem": "iOS, iPadOS",
+        "applicationCategory": "GameApplication",
+        "url": "https://mmac.app/twotop/",
+        "downloadUrl": "https://apps.apple.com/us/app/two-top-games-for-two/id6835223548",
+        "image": "https://mmac.app/images/apps/two-top-icon.jpg",
+        "offers": { "@type": "Offer", "price": "0.99", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "name": "Michael MacDougall" }
+      }
+    </script>
+    <style>
+      :root {
+        --table: #1b1512;
+        --surface: #2a211c;
+        --lamp: #5c3a24;
+        --cream: #f6ebda;
+        --cream-2: rgba(246, 235, 218, 0.64);
+        --line: rgba(246, 235, 218, 0.12);
+        --mustard: #f5b83d;
+        --near: #f2643b;
+        --far: #3e9be8;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        color: var(--cream);
+        background: radial-gradient(ellipse at 50% -10%, var(--lamp), transparent 60%), var(--table);
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.5;
+      }
+      .serif { font-family: "New York", ui-serif, Georgia, serif; }
+      .mono {
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-size: 0.78rem;
+        color: var(--mustard);
+      }
+      .dots::before {
+        content: "";
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        margin-right: 14px;
+        border-radius: 50%;
+        background: var(--near);
+        box-shadow: 9px 0 0 var(--far);
+        vertical-align: middle;
+      }
+      main { max-width: 1080px; margin: 0 auto; padding: 0 20px 64px; }
+      header.hero { text-align: center; padding: 64px 0 36px; }
+      .icon { width: 112px; height: 112px; border-radius: 25px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5); }
+      h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.08; margin: 22px 0 10px; font-weight: 900; }
+      .sub { color: var(--cream-2); font-size: 1.15rem; margin: 0 0 28px; }
+      .store {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 26px;
+        border-radius: 999px;
+        background: var(--cream);
+        color: var(--table);
+        font-weight: 700;
+        font-size: 1.05rem;
+        text-decoration: none;
+      }
+      .store svg { width: 20px; height: 20px; }
+      .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 26px 0 0; padding: 0; list-style: none; }
+      .facts li { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 0.92rem; }
+      .shots {
+        display: flex;
+        gap: 18px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 12px 4px 20px;
+        margin: 20px -20px 0;
+        padding-left: 20px;
+      }
+      .shots img {
+        flex: 0 0 auto;
+        width: min(260px, 64vw);
+        height: auto;
+        border-radius: 22px;
+        scroll-snap-align: center;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      }
+      section { margin-top: 56px; }
+      h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); margin: 8px 0 18px; font-weight: 800; }
+      .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; padding: 0; list-style: none; }
+      .games li { background: var(--cream); color: #2a1f19; border-radius: 16px; padding: 14px 16px; }
+      .games b { display: block; font-family: "New York", ui-serif, Georgia, serif; font-size: 1.12rem; }
+      .games span { color: rgba(42, 31, 25, 0.62); font-size: 0.95rem; }
+      .seats { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+      .seat { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+      .seat h3 { margin: 6px 0 4px; font-size: 1.2rem; }
+      .seat p { margin: 0; color: var(--cream-2); }
+      details { border-top: 1px solid var(--line); padding: 14px 0; }
+      summary { cursor: pointer; font-weight: 700; }
+      details p { color: var(--cream-2); margin: 8px 0 0; }
+      footer { margin-top: 56px; text-align: center; color: var(--cream-2); font-size: 0.92rem; }
+      footer a { color: var(--cream); }
+      .cta { text-align: center; margin-top: 56px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <img class="icon" src="/images/apps/two-top-icon.jpg" alt="Two-Top app icon" width="112" height="112" />
+        <h1 class="serif">Games for two,<br />one phone</h1>
+        <p class="sub">Trivia, word, board and reflex games on a split screen.</p>
+        <a class="store" href="https://apps.apple.com/us/app/two-top-games-for-two/id6835223548">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
+          Download on the App Store
+        </a>
+        <ul class="facts">
+          <li>Offline</li>
+          <li>No ads</li>
+          <li>No accounts</li>
+          <li>Solo mode too</li>
+          <li>iPhone &amp; iPad</li>
+        </ul>
+      </header>
+
+      <div class="shots" aria-label="Screenshots">
+        <img src="/images/twotop/2-faceoff.jpg" alt="Two-Top Trivia: each player has their own half of the screen" width="560" height="1217" loading="lazy" />
+        <img src="/images/twotop/1-hub.jpg" alt="The game menu" width="560" height="1217" loading="lazy" />
+        <img src="/images/twotop/8-four-up.jpg" alt="Four Up: four in a row" width="560" height="1217" loading="lazy" />
+        <img src="/images/twotop/7-alphabet-soup.jpg" alt="Alphabet Soup: race to build words" width="560" height="1217" loading="lazy" />
+        <img src="/images/twotop/10-tic-tac-toe.jpg" alt="Tic-Tac-Toe, face to face" width="560" height="1217" loading="lazy" />
+        <img src="/images/twotop/4-results-series.jpg" alt="Results with a running series score" width="560" height="1217" loading="lazy" />
+      </div>
+
+      <section>
+        <p class="mono dots">Tonight's menu</p>
+        <h2 class="serif">The games</h2>
+        <ul class="games">
+          <li><b>Two-Top Trivia</b><span>First right answer scores</span></li>
+          <li><b>Alphabet Soup</b><span>Race to build a crossword</span></li>
+          <li><b>Sugar Cubes</b><span>Trace words in a letter grid</span></li>
+          <li><b>Four Up</b><span>Get four in a row</span></li>
+          <li><b>Coaster Flip</b><span>Trap coasters to flip them</span></li>
+          <li><b>Napkin Boxes</b><span>Draw lines, close boxes</span></li>
+          <li><b>Tic-Tac-Toe</b><span>Three in a row, classic or fading</span></li>
+          <li><b>Bell Dash</b><span>First tap after the bell</span></li>
+          <li><b>Small Plates</b><span>Quick mini duels</span></li>
+        </ul>
+      </section>
+
+      <section>
+        <p class="mono dots">Seating</p>
+        <h2 class="serif">However you sit</h2>
+        <div class="seats">
+          <div class="seat">
+            <p class="mono">Face to face</p>
+            <h3>Across a table</h3>
+            <p>Each half turns to face its player.</p>
+          </div>
+          <div class="seat">
+            <p class="mono">Side by side</p>
+            <h3>Bench, couch, plane</h3>
+            <p>Both halves upright, one shared view.</p>
+          </div>
+          <div class="seat">
+            <p class="mono">Solo</p>
+            <h3>Practice alone</h3>
+            <p>Bots in board games, retries in trivia.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <p class="mono dots">Questions</p>
+        <h2 class="serif">Good to know</h2>
+        <details>
+          <summary>Do both players need the app?</summary>
+          <p>No. Two people share one iPhone or iPad.</p>
+        </details>
+        <details>
+          <summary>Does it need the internet?</summary>
+          <p>No. Every game works offline, on a plane or anywhere.</p>
+        </details>
+        <details>
+          <summary>How many trivia questions?</summary>
+          <p>Over 3,000 hand-picked questions in 16 categories.</p>
+        </details>
+        <details>
+          <summary>Ads, accounts, subscriptions?</summary>
+          <p>None. It collects no data. <a href="/privacy/twotop/" style="color: var(--cream)">Privacy policy</a>.</p>
+        </details>
+      </section>
+
+      <div class="cta">
+        <a class="store" href="https://apps.apple.com/us/app/two-top-games-for-two/id6835223548">Get Two-Top</a>
+      </div>
+
+      <footer>
+        <a href="/support/twotop/">Support</a> · <a href="/privacy/twotop/">Privacy</a> · <a href="/">mmac.app</a>
+      </footer>
+    </main>
+  </body>
+</html>

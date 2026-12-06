@@ -69,3 +69,18 @@ test('the stylesheet uses Hamilton blue accents instead of green', async () => {
   assert.match(css, /--color-blue-bright:\s*#00a0df/);
   assert.doesNotMatch(css, /--color-green|#c8ee70/);
 });
+
+test('the Two-Top landing page links to the App Store and shows its images', async () => {
+  const page = await readFile(new URL('../dist/twotop/index.html', import.meta.url), 'utf8');
+  assert.ok(page.includes('https://apps.apple.com/us/app/two-top-games-for-two/id6835223548'));
+  assert.match(page, /name="apple-itunes-app" content="app-id=6835223548"/);
+  assert.match(page, /rel="canonical" href="https:\/\/mmac\.app\/twotop\/"/);
+  const images = await readdir(new URL('../dist/images/twotop/', import.meta.url));
+  for (const src of page.matchAll(/src="\/images\/twotop\/([^"]+)"/g)) {
+    assert.ok(images.includes(src[1]), `missing image: ${src[1]}`);
+  }
+  assert.ok(images.includes('og.jpg'));
+  // Seat swap was removed from the app in build 15; no page should promise it.
+  const support = await readFile(new URL('../dist/support/twotop/index.html', import.meta.url), 'utf8');
+  assert.doesNotMatch(support + page, /swap seats/i);
+});
